@@ -24,6 +24,8 @@ function DishDetails() {
     <div className="container page narrow">
       <Link to="/menu" className="text-link">Back to the menu</Link>
 
+      <img className="dish-img" src={dish.image} alt={dish.name} />
+
       <p className="eyebrow">{dish.category}</p>
       <h1>{dish.name}</h1>
       <p className="lead">{dish.description}</p>

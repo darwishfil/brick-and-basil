@@ -43,7 +43,8 @@ function Menu() {
       <div>
         {shown.map((dish) => (
           <div key={dish.id} className="menu-item">
-            <div>
+            <img className="thumb" src={dish.image} alt={dish.name} />
+            <div className="menu-text">
               <h3>
                 <Link to={`/menu/${dish.id}`}>{dish.name}</Link>
               </h3>

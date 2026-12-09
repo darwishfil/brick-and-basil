@@ -1,16 +1,44 @@
-# React + Vite
+# Brick & Basil
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A restaurant ordering website built with React for CSCI426 (Project Phase 1).
 
-Currently, two official plugins are available:
+Users can browse the menu, open a page for each dish, add dishes to a cart, place an order and follow its status.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live site:** https://darwishfil.github.io/brick-and-basil/
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Home: introduction, opening hours and the pizza list
+- Menu: all dishes with photos, search and category filter
+- Dish details: dynamic page (`/menu/:id`) showing one dish
+- Cart: change quantities, checkout and order tracking
+- Services: delivery, pickup, dine in and parties
+- About: the restaurant's story
+- Contact: contact details and a form with validation
 
-## Expanding the Oxlint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- React Router
+- CSS
+- Vite
+- Git and GitHub Pages
+
+## How to run
+
+You need Node.js installed.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173 in the browser.
+
+## Photos
+
+Food photos are free stock photos from Unsplash and Pexels.
+
+## Author
+
+Your name, student ID

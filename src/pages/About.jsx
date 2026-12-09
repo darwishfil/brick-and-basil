@@ -6,6 +6,7 @@ function About() {
         Brick &amp; Basil opened on Main Street in 2020 with one wood-fired oven and
         four pizzas on the menu.
       </p>
+      <img className="about-img" src="images/oven.jpg" alt="The wood-fired oven at Brick and Basil" />
       <p>
         Our dough is made every morning from flour, water, salt and yeast, and rests
         for 24 hours. The oven runs at around 400°C, so a pizza bakes in about
