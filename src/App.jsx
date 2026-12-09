@@ -1,8 +1,16 @@
+import menu from "./data/menu";
+
 function App() {
   return (
     <div>
       <h1>Brick &amp; Basil</h1>
-      <p>Wood-fired pizza, baked to order. Open every day, 12:00 to 23:00.</p>
+      <ul>
+        {menu.map((dish) => (
+          <li key={dish.id}>
+            {dish.name}: ${dish.price}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
