@@ -1,17 +1,19 @@
-import menu from "./data/menu";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <div>
-      <h1>Brick &amp; Basil</h1>
-      <ul>
-        {menu.map((dish) => (
-          <li key={dish.id}>
-            {dish.name}: ${dish.price}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/menu" element={<Menu />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/contact" element={<Contact />} />
+    </Routes>
   );
 }
 
