@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import menu from "../data/menu";
+import { useCart } from "../context/CartContext";
 
 const categories = ["All", ...new Set(menu.map((dish) => dish.category))];
 
 function Menu() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+  const { addToCart } = useCart();
 
   const shown = menu.filter((dish) => {
     const matchesSearch = dish.name.toLowerCase().includes(search.toLowerCase());
@@ -47,7 +49,12 @@ function Menu() {
               </h3>
               <p>{dish.description}</p>
             </div>
-            <strong>${dish.price.toFixed(2)}</strong>
+            <div className="menu-right">
+              <strong>${dish.price.toFixed(2)}</strong>
+              <button className="btn btn-small" onClick={() => addToCart(dish)}>
+                Add
+              </button>
+            </div>
           </div>
         ))}
       </div>
