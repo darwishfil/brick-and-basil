@@ -1,9 +1,16 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => {
+    const saved = localStorage.getItem("cart");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(items));
+  }, [items]);
 
   function addToCart(dish) {
     const found = items.find((item) => item.id === dish.id);
@@ -27,12 +34,16 @@ export function CartProvider({ children }) {
     setItems(items.filter((item) => item.id !== id));
   }
 
+  function clearCart() {
+    setItems([]);
+  }
+
   const count = items.reduce((sum, item) => sum + item.qty, 0);
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   return (
     <CartContext.Provider
-      value={{ items, count, total, addToCart, changeQty, removeFromCart }}
+      value={{ items, count, total, addToCart, changeQty, removeFromCart, clearCart }}
     >
       {children}
     </CartContext.Provider>
